@@ -40,6 +40,7 @@ ARTIFACT_FILES = [
     "catalog_metadata.csv",
     "label_encoder.pkl",
     "demo.csv",
+    "demo_product.jpg",
 ]
 
 DATA_FILES = [

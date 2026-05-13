@@ -315,7 +315,7 @@ with tab_upload:
         _section("Product Image")
 
         # Demo shortcut
-        DEMO_PATH = Path(__file__).parent.parent / "assets" / "demo_product.jpg"
+        DEMO_PATH = Path(__file__).parent.parent / "artifacts" / "demo_product.jpg"
         if DEMO_PATH.exists():
             if st.button("Try Demo Image", type="secondary", use_container_width=True):
                 demo_bytes = DEMO_PATH.read_bytes()

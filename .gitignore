@@ -20,6 +20,9 @@ logs/
 # Demo images (large, not needed in repo)
 demo_images/
 
+# Assets (demo image served from HF dataset at runtime)
+assets/
+
 # Python
 __pycache__/
 *.pyc
