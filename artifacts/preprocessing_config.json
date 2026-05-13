@@ -1,0 +1,20 @@
+{
+  "image_size": 224,
+  "model_name": "ViT-B-32",
+  "pretrained": "openai",
+  "normalize_mean": [
+    0.48145466,
+    0.4578275,
+    0.40821073
+  ],
+  "normalize_std": [
+    0.26862954,
+    0.26130258,
+    0.27577711
+  ],
+  "interpolation": "bicubic",
+  "input_format": "RGB",
+  "max_text_length": 77,
+  "embedding_dim": 512,
+  "index_metric": "inner_product"
+}

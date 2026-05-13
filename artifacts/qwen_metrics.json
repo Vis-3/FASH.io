@@ -1,0 +1,10 @@
+{
+  "best_epoch": 2,
+  "best_val_loss": 1.6357,
+  "rouge1": 0.6777,
+  "rougeL": 0.6777,
+  "bleu": 0.4744,
+  "train_samples": 2000,
+  "epochs": 3,
+  "lora_r": 16
+}

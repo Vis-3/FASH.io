@@ -1,0 +1,61 @@
+version: "3.9"
+
+services:
+  # ── Backend API ─────────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: fash-io-backend:latest
+    container_name: fash_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../data:/app/data
+      - ../logs:/app/logs
+    environment:
+      FASH_ENV: prod
+      CONFIDENCE_THRESHOLD: "0.50"
+      DUPLICATE_THRESHOLD: "0.95"
+      DRIFT_THRESHOLD: "0.50"
+      BLUR_THRESHOLD: "80.0"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    restart: unless-stopped
+    networks:
+      - fash_net
+
+  # ── Streamlit Dashboard ──────────────────────────────────────────────────────
+  dashboard:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: fash-io-backend:latest   # reuse same image
+    container_name: fash_dashboard
+    command: >
+      streamlit run dashboard/app.py
+        --server.port=8501
+        --server.address=0.0.0.0
+        --server.headless=true
+        --browser.gatherUsageStats=false
+    ports:
+      - "8501:8501"
+    volumes:
+      - ../logs:/app/logs:ro
+    environment:
+      FASH_API_BASE: http://backend:8000
+      DASHBOARD_REFRESH_S: "20"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - fash_net
+
+networks:
+  fash_net:
+    driver: bridge

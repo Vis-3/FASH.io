@@ -1,0 +1,53 @@
+{
+  "val_recall@1": 0.454,
+  "val_recall@5": 0.793,
+  "val_recall@10": 0.892,
+  "test_accuracy": 0.8819320214669052,
+  "cohen_kappa": 0.8753077093002962,
+  "mcc": 0.8754634662505665,
+  "auc_roc_macro": 0.9943972984065113,
+  "auc_pr_macro": 0.7984646951398036,
+  "ece": 0.013056964215311079,
+  "worst_10_categories": [
+    [
+      "Bath Robe",
+      0.0
+    ],
+    [
+      "Camisoles",
+      0.0
+    ],
+    [
+      "Eyeshadow",
+      0.0
+    ],
+    [
+      "Face Wash and Cleanser",
+      0.0
+    ],
+    [
+      "Free Gifts",
+      0.0
+    ],
+    [
+      "Jeggings",
+      0.0
+    ],
+    [
+      "Jewellery Set",
+      0.0
+    ],
+    [
+      "Lounge Shorts",
+      0.0
+    ],
+    [
+      "Messenger Bag",
+      0.0
+    ],
+    [
+      "Mobile Pouch",
+      0.0
+    ]
+  ]
+}

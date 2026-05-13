@@ -1,0 +1,39 @@
+# Large model artifacts — stored in HF Hub dataset, downloaded at startup
+artifacts/best_clip_fashion.pt
+artifacts/category_classifier.pt
+artifacts/clip_visual.onnx
+
+# FAISS index and embeddings — uploaded to HF Hub as part of catalog snapshot
+artifacts/catalog_faiss.index
+artifacts/catalog_embeddings.npy
+artifacts/catalog_metadata.csv
+artifacts/demo.csv
+artifacts/label_encoder.pkl
+
+# Qwen artifacts
+artifacts/qwen_fashion_lora/
+
+# Runtime data
+data/
+logs/
+
+# Demo images (large, not needed in repo)
+demo_images/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Env
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
