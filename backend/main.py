@@ -8,6 +8,8 @@ Endpoints:
   GET  /product/{id}  — retrieve product by id
   GET  /health        — pipeline component health check
   GET  /metrics       — latency/throughput/drift stats
+  GET  /demo-image    — serve demo_product.jpg artifact
+  GET  /alerts        — recent alert log entries (last 50)
 
 All responses include X-Latency-Total-Ms and X-P99-Ms headers.
 Low-confidence predictions (< threshold) are flagged for the review queue.
@@ -506,6 +508,40 @@ async def get_metrics():
         review_queue_size=db.review_queue_size(),
         index_freshness=freshness,
     )
+
+
+# ---------------------------------------------------------------------------
+# GET /demo-image
+# ---------------------------------------------------------------------------
+
+
+@app.get("/demo-image")
+async def demo_image():
+    from fastapi.responses import FileResponse
+    path = config.ARTIFACTS_DIR / "demo_product.jpg"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Demo image not available")
+    return FileResponse(str(path), media_type="image/jpeg")
+
+
+# ---------------------------------------------------------------------------
+# GET /alerts
+# ---------------------------------------------------------------------------
+
+
+@app.get("/alerts")
+async def get_alerts():
+    alert_path = config.ALERT_LOG_PATH
+    if not alert_path.exists():
+        return {"alerts": []}
+    import json as _json
+    entries = []
+    for line in alert_path.read_text(encoding="utf-8").strip().splitlines():
+        try:
+            entries.append(_json.loads(line))
+        except Exception:
+            pass
+    return {"alerts": entries[-50:]}
 
 
 # ---------------------------------------------------------------------------
