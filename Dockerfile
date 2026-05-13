@@ -26,7 +26,6 @@ COPY backend/  backend/
 COPY monitoring/ monitoring/
 COPY dashboard/ dashboard/
 COPY scripts/  scripts/
-COPY assets/   assets/
 
 # Small artifacts that are safe to include in the image
 COPY artifacts/preprocessing_config.json  artifacts/
