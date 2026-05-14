@@ -8,7 +8,7 @@ Live demo: [Dashboard](https://huggingface.co/spaces/Sanskar1120/fash-io-dashboa
 
 ## The Problem
 
-Small and mid-sized sellers on marketplaces spend hours writing product listings — descriptions, categories, tags. Most write bad ones. This system automates the entire catalog ingestion pipeline: seller uploads a photo, system handles the rest in under 100ms.
+Small and mid-sized sellers on marketplaces spend hours writing product listings : descriptions, categories, tags. Most write bad ones. This system automates the entire catalog ingestion pipeline: seller uploads a photo, system handles the rest in under 100ms.
 
 ---
 
